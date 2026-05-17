@@ -5,10 +5,11 @@
   "refmap": "tetra_over_honing.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "IModularItemMixin",
+    "IModularItemWrapperMixin",
     "WorkbenchTileMixin"
   ],
   "client": [
+    "IModularItemWrapperMixin$Client"
   ],
   "injectors": {
     "defaultRequire": 1

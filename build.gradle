@@ -122,6 +122,11 @@ repositories {
     }
 }
 dependencies {
+    modImplementation("io.github.llamalad7:mixinextras-common:$mixinextras")
+    annotationProcessor("io.github.llamalad7:mixinextras-common:$mixinextras")
+    modImplementation("io.github.llamalad7:mixinextras-forge:$mixinextras")
+
+    modImplementation("curse.maven:tetramodify-core-1542556:8101759")
     //other
     modRuntimeOnly("curse.maven:jei-238222:6600311")
     modRuntimeOnly("curse.maven:modern-ui-352491:6199942")
