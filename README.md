@@ -3,6 +3,8 @@ TetraOverHoning
 
 Build with JDK 21 for Minecraft 1.21.1, NeoForge 21.1.267 and Tetra 7.0.0.
 
+Gradle wrapper is pinned to 9.4.1 (`gradle-9.4.1-bin.zip`).
+
 Place `TetraModifyCore-7.0.0-1.0.10.jar` in `libs/` and run `./gradlew build`.
 Gradle resolves Tetra and mutil from CurseMaven.
 
