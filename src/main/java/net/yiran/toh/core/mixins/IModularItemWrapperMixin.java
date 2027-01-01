@@ -18,7 +18,7 @@ import static se.mickelus.tetra.items.modular.IModularItem.isHoneable;
 
 @Mixin(value = IModularItemWrapper.class, remap = false)
 public class IModularItemWrapperMixin {
-    @Inject(method = "tickHoningProgression", at = @At(remap = true, value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getOrCreateTag()Lnet/minecraft/nbt/CompoundTag;"))
+    @Inject(method = "tickHoningProgression", at = @At(value = "INVOKE", target = "Lse/mickelus/tetra/items/modular/IModularItem;isHoneable(Lnet/minecraft/world/item/ItemStack;)Z"))
     private static void tickHoningProgression(LivingEntity entity, ItemStack itemStack, int multiplier, CallbackInfo ci) {
         if (isHoneable(itemStack)) {
             OverHoningUtil.addOverHoning(itemStack, multiplier);

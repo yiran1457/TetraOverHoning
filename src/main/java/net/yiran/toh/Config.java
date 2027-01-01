@@ -1,15 +1,13 @@
 package net.yiran.toh;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
-@Mod.EventBusSubscriber(modid = TetraOverHoning.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class Config {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec SPEC;
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.ConfigValue<Double> Conversion;
-    public static final ForgeConfigSpec.ConfigValue<Double> MaxConversion;
+    public static final ModConfigSpec.ConfigValue<Double> Conversion;
+    public static final ModConfigSpec.ConfigValue<Double> MaxConversion;
 
     static {
         Conversion = BUILDER
