@@ -2,6 +2,7 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
     id 'net.neoforged.moddev' version '2.0.140'
 }
 
@@ -123,5 +124,50 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+// ---- CurseForge 发布 ----
+// token 从 ~/.gradle/gradle.properties 的 curseforge_api_key 读取，CI 走 CURSEFORGE_API_KEY 环境变量
+def cfToken = providers.gradleProperty("curseforge_api_key")
+        .orElse(providers.environmentVariable("CURSEFORGE_API_KEY"))
+
+tasks.register("checkPublishTokens") {
+    doLast {
+        println("curseforge=" + cfToken.map { v -> "***" + v.substring(Math.max(0, v.length() - 4)) }.getOrElse("<missing>"))
+    }
+}
+
+publishMods {
+    // 默认干跑；真发时临时改为 false，发完改回 true
+    dryRun = true
+    file = tasks.named('jar').flatMap { it.archiveFile }
+    displayName = "TetraOverHoning-${mod_version}"
+    changelog = providers.gradleProperty("changelog").getOrElse("""- 移植至 Minecraft 1.21.1 / NeoForge 21.1.267 / Tetra 7.0.0（mutil 7.0.1）
+- 过量打磨数据迁移至 1.21.1 DataComponents.CUSTOM_DATA，Mixin 注入点适配 TetraModifyCore 7.0.0（tickHoningProgression / addHoningTooltip / craft）
+- 依赖声明迁至 neoforge.mods.toml（tetra、mutil、tetra_modify_core），Gradle wrapper 统一至 9.4.1""")
+    // 发布类型来自显式传入的 publish_type（release / beta / alpha），不设默认值
+    type = providers.gradleProperty("publish_type").map { it.toUpperCase() }.map { t ->
+        switch (t) {
+            case "RELEASE": case "STABLE": return me.modmuss50.mpp.ReleaseType.STABLE
+            case "BETA": return me.modmuss50.mpp.ReleaseType.BETA
+            case "ALPHA": return me.modmuss50.mpp.ReleaseType.ALPHA
+            default: throw new IllegalArgumentException("Unsupported publish_type: " + t)
+        }
+    }
+    modLoaders.add("neoforge")
+    maxRetries = 3
+
+    curseforge {
+        projectId = "1385745"
+        projectSlug = "tetraoverhoning"
+        accessToken = cfToken
+        minecraftVersions.add("1.21.1")
+        client = true
+        server = true
+        javaVersions.add(JavaVersion.VERSION_21)
+        changelogType = "markdown"
+        requires("tetra")
+        requires("mutil")
     }
 }
